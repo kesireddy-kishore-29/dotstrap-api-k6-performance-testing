@@ -1,4 +1,4 @@
-# Assignment B - Performance Test Framework for the Dotstrap API
+# Performance Test Framework for the Dotstrap API
 
 One reusable performance-testing framework with three independently runnable modules, built on **Grafana k6**.
 Every number in the report comes from files written by an actual run; nothing is typed in by hand.
