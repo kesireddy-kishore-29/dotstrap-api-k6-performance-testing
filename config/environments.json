@@ -1,0 +1,14 @@
+{
+  "_comment": "One entry per target. Nothing secret lives here. Add 'staging' etc. by adding an entry and running with ENV=<name>.",
+  "local": {
+    "description": "Dotstrap backend on this machine, database = Firestore emulator",
+    "baseUrl": "http://localhost:8787",
+    "backendPort": 8787,
+    "emulatorPort": 8080,
+    "projectDir": "../../dotstrap-ui-design",
+    "firebaseAuthProject": "dotstrap-in-dev",
+    "emulatorProject": "demo-dotstrap-in",
+    "rateLimitPerMinute": 1000000,
+    "rateLimitGlobalPerMinute": 10000000
+  }
+}

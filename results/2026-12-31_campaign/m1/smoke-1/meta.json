@@ -1,0 +1,9 @@
+{
+    "run":  1,
+    "endedAt":  "2026-12-31T14:44:54.4335915+05:30",
+    "exitCode":  0,
+    "profile":  "smoke",
+    "env":  "local",
+    "module":  "m1",
+    "startedAt":  "2026-12-31T14:44:21.9168428+05:30"
+}

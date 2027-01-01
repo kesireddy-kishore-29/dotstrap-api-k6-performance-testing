@@ -1,0 +1,137 @@
+{
+  "_comment": "Single source of truth for the three modules: used by the k6 scripts (thresholds, think time, VU cap) and by the workbook generator (descriptions). ALL numeric latency thresholds are PROPOSED by the tester. No numeric SLO has been ratified for Dotstrap (master-backend-architecture.md section 3 and 57.4 say so); the architecture document's only figures (p95<500ms, p99<1s for the public profile) are labelled illustrative.",
+  "thresholdBasis": "PROPOSED (not a ratified requirement)",
+  "modules": {
+    "m1": {
+      "id": "m1",
+      "name": "Public Profile",
+      "script": "modules/m1-public-profile/scenario.js",
+      "needsAuth": false,
+      "oneAccountPerVu": false,
+      "think": [
+        1,
+        3
+      ],
+      "objective": "Keep the page behind every shared profile link fast and correct as concurrent visitors grow; unknown handles answer 404 cleanly; no private data leaks.",
+      "workflow": "A visitor opens dotstrap.com/<handle>: the browser asks for that person's public profile. Occasionally mistypes a handle (10 %). A monitor calls the health endpoint (5 %).",
+      "routes": [
+        "GET /api/v1/profiles/:handle",
+        "GET /api/v1/profiles/<unknown>",
+        "GET /healthz"
+      ],
+      "data": "10 seeded accounts (perfuser01-10), one chosen at random per iteration. No token.",
+      "endpoints": {
+        "profile": {
+          "p95": 500,
+          "p99": 1000
+        },
+        "health": {
+          "p95": 200
+        },
+        "profile_missing": {}
+      },
+      "customTrends": {},
+      "arrival": {
+        "base": 100,
+        "peak": 1000,
+        "preAllocatedVUs": 50,
+        "maxVUs": 300,
+        "note": "iterations/s; one iteration is about 1.15 requests. Peak is the most this single-machine load generator can send; the backend sustained about 1,060 requests/s in the stress run."
+      }
+    },
+    "m2": {
+      "id": "m2",
+      "name": "Session & Dashboard",
+      "script": "modules/m2-session-dashboard/scenario.js",
+      "needsAuth": true,
+      "oneAccountPerVu": false,
+      "think": [
+        2,
+        5
+      ],
+      "objective": "Measure the cost of opening the app as a signed-in owner (five calls) including per-request token verification, and confirm missing or tampered tokens are always refused.",
+      "workflow": "An owner opens the dashboard: GET /session, then four reads in parallel (profile, front desk, capabilities, credits rate card). 5 % of iterations also send a request with no token and one with a tampered token.",
+      "routes": [
+        "GET /api/v1/session",
+        "GET /api/v1/me/profile",
+        "GET /api/v1/me/front-desk",
+        "GET /api/v1/me/capabilities",
+        "GET /api/v1/me/credits/rate-card"
+      ],
+      "data": "10 seeded accounts, each with a real Google-signed 1-hour ID token. One VU = one account (wrapping around when VUs exceed accounts).",
+      "endpoints": {
+        "session": {
+          "p95": 400
+        },
+        "me_profile": {
+          "p95": 600
+        },
+        "front_desk": {
+          "p95": 600
+        },
+        "capabilities": {
+          "p95": 800
+        },
+        "rate_card": {
+          "p95": 400
+        },
+        "session_no_token": {},
+        "session_bad_token": {}
+      },
+      "customTrends": {
+        "dashboard_load_duration": {
+          "p95": 2000
+        }
+      },
+      "arrival": {
+        "base": 6,
+        "peak": 60,
+        "preAllocatedVUs": 20,
+        "maxVUs": 300,
+        "note": "iterations/s; one iteration is about 5.1 requests. The stress run sustained about 197 requests/s (about 39 iterations/s), so peak is about 1.6 times that."
+      }
+    },
+    "m3": {
+      "id": "m3",
+      "name": "Profile Editing",
+      "script": "modules/m3-profile-editing/scenario.js",
+      "needsAuth": true,
+      "oneAccountPerVu": true,
+      "think": [
+        3,
+        7
+      ],
+      "objective": "Measure version-guarded write latency, confirm every save raises the version by exactly one, and that a stale save is refused with 409 instead of overwriting.",
+      "workflow": "An owner reads their profile, saves it (version-guarded write), reads and saves their front-desk settings. In 20 % of iterations they also attempt a save with an old version, which must be refused.",
+      "routes": [
+        "GET /api/v1/me/profile",
+        "PUT /api/v1/me/links",
+        "GET /api/v1/me/front-desk",
+        "PUT /api/v1/me/front-desk"
+      ],
+      "data": "10 seeded accounts. VUs are capped at the number of accounts because two VUs on one account would conflict with each other.",
+      "endpoints": {
+        "read_profile": {
+          "p95": 600
+        },
+        "save_links": {
+          "p95": 1000,
+          "p99": 2000
+        },
+        "read_front_desk": {},
+        "save_front_desk": {
+          "p95": 1000
+        },
+        "save_stale": {}
+      },
+      "customTrends": {},
+      "arrival": {
+        "base": 4,
+        "peak": 40,
+        "preAllocatedVUs": 10,
+        "maxVUs": 10,
+        "note": "iterations/s; one iteration is about 4.2 requests. The stress run sustained about 104 requests/s (about 25 iterations/s), so peak is about 1.6 times that. maxVUs is the number of accounts: iterations that cannot start are counted as dropped."
+      }
+    }
+  }
+}

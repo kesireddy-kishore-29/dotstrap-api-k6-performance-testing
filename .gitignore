@@ -1,0 +1,4 @@
+results/.tokens.json
+results/**/*.raw.json*
+results/**/.stop
+results/campaign-console.txt

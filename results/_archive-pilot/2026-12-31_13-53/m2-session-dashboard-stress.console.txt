@@ -1,0 +1,72 @@
+﻿
+
+  █ THRESHOLDS 
+
+    checks
+    ✓ 'rate>0.99' rate=100.00%
+
+    dashboard_load_duration
+    ✓ 'p(95)<2000' p(95)=106ms
+
+    http_req_duration{endpoint:capabilities}
+    ✓ 'p(95)<800' p(95)=56.94ms
+
+    http_req_duration{endpoint:front_desk}
+    ✓ 'p(95)<600' p(95)=43.82ms
+
+    http_req_duration{endpoint:me_profile}
+    ✓ 'p(95)<600' p(95)=41.76ms
+
+    http_req_duration{endpoint:rate_card}
+    ✓ 'p(95)<400' p(95)=26.51ms
+
+    http_req_duration{endpoint:session}
+    ✓ 'p(95)<400' p(95)=48.23ms
+
+    http_req_failed
+    ✓ 'rate<0.01' rate=0.00%
+
+
+  █ TOTAL RESULTS 
+
+    checks_total.......: 14970   126.289888/s
+    checks_succeeded...: 100.00% 14970 out of 14970
+    checks_failed......: 0.00%   0 out of 14970
+
+    ✓ session: 200
+    ✓ session: provisioned
+    ✓ session: own handle
+    ✓ me/profile: 200
+    ✓ me/profile: own email
+    ✓ front-desk: 200
+    ✓ capabilities: 200
+    ✓ rate-card: 200
+    ✓ no token: 401
+    ✓ tampered token: 401
+
+    CUSTOM
+    dashboard_load_duration........: avg=57.22ms min=19ms    med=46ms    max=1.29s    p(90)=79ms    p(95)=106ms  
+
+    HTTP
+    http_req_duration..............: avg=21.91ms min=363.2µs med=17.42ms max=1.24s    p(90)=35.11ms p(95)=45.17ms
+      { endpoint:capabilities }....: avg=28.63ms min=10.18ms med=24.99ms max=339.15ms p(90)=45.25ms p(95)=56.94ms
+      { endpoint:front_desk }......: avg=21.57ms min=6.12ms  med=18.08ms max=342.97ms p(90)=34.72ms p(95)=43.82ms
+      { endpoint:me_profile }......: avg=20.19ms min=6.12ms  med=16.98ms max=342.31ms p(90)=33.18ms p(95)=41.76ms
+      { endpoint:rate_card }.......: avg=13.28ms min=507.7µs med=11.25ms max=325.4ms  p(90)=21.59ms p(95)=26.51ms
+      { endpoint:session }.........: avg=27.65ms min=4.35ms  med=19.36ms max=1.24s    p(90)=35.84ms p(95)=48.23ms
+      { expected_response:true }...: avg=21.91ms min=363.2µs med=17.42ms max=1.24s    p(90)=35.11ms p(95)=45.17ms
+    http_req_failed................: 0.00%  0 out of 9420
+    http_reqs......................: 9420   79.468988/s
+
+    EXECUTION
+    iteration_duration.............: avg=3.54s   min=2.03s   med=3.53s   max=6.17s    p(90)=4.75s   p(95)=4.9s   
+    iterations.....................: 1850   15.606967/s
+    vus............................: 1      min=1         max=150
+    vus_max........................: 150    min=150       max=150
+
+    NETWORK
+    data_received..................: 4.0 MB 34 kB/s
+    data_sent......................: 9.9 MB 84 kB/s
+
+
+

@@ -1,0 +1,9 @@
+{
+    "run":  1,
+    "endedAt":  "2026-12-31T16:20:40.5102088+05:30",
+    "exitCode":  0,
+    "profile":  "spike",
+    "env":  "local",
+    "module":  "m1",
+    "startedAt":  "2026-12-31T16:18:58.3030115+05:30"
+}

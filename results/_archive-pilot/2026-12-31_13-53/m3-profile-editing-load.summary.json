@@ -1,0 +1,224 @@
+{
+    "metrics": {
+        "http_req_duration{endpoint:save_front_desk}": {
+            "avg": 73.89461928251119,
+            "min": 28.7794,
+            "med": 77.7879,
+            "max": 464.4204,
+            "p(90)": 98.02248,
+            "p(95)": 98.82457,
+            "thresholds": {
+                "p(95)<1000": false
+            }
+        },
+        "http_req_failed": {
+            "passes": 0,
+            "fails": 933,
+            "thresholds": {
+                "rate<0.01": false
+            },
+            "value": 0
+        },
+        "http_req_duration": {
+            "p(90)": 105.09532000000003,
+            "p(95)": 113.19418,
+            "avg": 58.232593783494046,
+            "min": 3.9929,
+            "med": 36.5212,
+            "max": 961.4958
+        },
+        "http_req_sending": {
+            "p(95)": 0,
+            "avg": 0.013859163987138262,
+            "min": 0,
+            "med": 0,
+            "max": 0.7729,
+            "p(90)": 0
+        },
+        "http_req_duration{endpoint:save_links}": {
+            "avg": 86.95658295964118,
+            "min": 33.0264,
+            "med": 95.5947,
+            "max": 124.5271,
+            "p(90)": 113.4428,
+            "p(95)": 114.14104999999999,
+            "thresholds": {
+                "p(99)<2000": false,
+                "p(95)<1000": false
+            }
+        },
+        "group_duration": {
+            "med": 220.8652,
+            "max": 1096.7861,
+            "p(90)": 277.15274,
+            "p(95)": 573.8688799999999,
+            "avg": 240.0571887892375,
+            "min": 107.1433
+        },
+        "iteration_duration": {
+            "max": 7598.5551,
+            "p(90)": 6835.1741600000005,
+            "p(95)": 6972.44547,
+            "avg": 5195.792203139015,
+            "min": 3285.651,
+            "med": 5126.2295
+        },
+        "http_req_duration{endpoint:read_profile}": {
+            "avg": 55.481076233183856,
+            "min": 3.9929,
+            "med": 22.8929,
+            "max": 961.4958,
+            "p(90)": 36.609,
+            "p(95)": 359.84954999999974,
+            "thresholds": {
+                "p(95)<600": false
+            }
+        },
+        "http_req_blocked": {
+            "med": 0,
+            "max": 14.636,
+            "p(90)": 0,
+            "p(95)": 0.5433199999999999,
+            "avg": 0.067662486602358,
+            "min": 0
+        },
+        "http_req_connecting": {
+            "min": 0,
+            "med": 0,
+            "max": 1.6115,
+            "p(90)": 0,
+            "p(95)": 0.41803999999999947,
+            "avg": 0.0464336548767417
+        },
+        "http_req_tls_handshaking": {
+            "avg": 0,
+            "min": 0,
+            "med": 0,
+            "max": 0,
+            "p(90)": 0,
+            "p(95)": 0
+        },
+        "expected_conflicts_409": {
+            "count": 41,
+            "rate": 0.29874262413660096
+        },
+        "iterations": {
+            "count": 223,
+            "rate": 1.6248684190844394
+        },
+        "save_duration": {
+            "p(90)": 113.4428,
+            "p(95)": 114.14104999999999,
+            "avg": 86.95658295964118,
+            "min": 33.0264,
+            "med": 95.5947,
+            "max": 124.5271
+        },
+        "data_sent": {
+            "count": 1022789,
+            "rate": 7452.455360928047
+        },
+        "vus": {
+            "value": 1,
+            "min": 1,
+            "max": 10
+        },
+        "http_req_receiving": {
+            "p(90)": 5.95258,
+            "p(95)": 7.005959999999998,
+            "avg": 2.795076848874597,
+            "min": 0,
+            "med": 2.4788,
+            "max": 13.8759
+        },
+        "vus_max": {
+            "min": 10,
+            "max": 10,
+            "value": 10
+        },
+        "http_req_waiting": {
+            "avg": 55.42365777063239,
+            "min": 0.5857,
+            "med": 33.7583,
+            "max": 960.752,
+            "p(90)": 103.14520000000013,
+            "p(95)": 109.85419999999999
+        },
+        "checks": {
+            "passes": 933,
+            "fails": 0,
+            "thresholds": {
+                "rate>0.99": false
+            },
+            "value": 1
+        },
+        "http_req_duration{expected_response:true}": {
+            "p(90)": 105.09532000000003,
+            "p(95)": 113.19418,
+            "avg": 58.232593783494046,
+            "min": 3.9929,
+            "med": 36.5212,
+            "max": 961.4958
+        },
+        "http_reqs": {
+            "count": 933,
+            "rate": 6.798216300474358
+        },
+        "data_received": {
+            "count": 413747,
+            "rate": 3014.728402649908
+        }
+    },
+    "root_group": {
+        "checks": {
+            "stale save: refused with 409": {
+                "id": "b6bd7c2d7d89b351ff44a064d153d6eb",
+                "passes": 41,
+                "fails": 0,
+                "name": "stale save: refused with 409",
+                "path": "::stale save: refused with 409"
+            }
+        },
+        "name": "",
+        "path": "",
+        "id": "d41d8cd98f00b204e9800998ecf8427e",
+        "groups": {
+            "edit and save": {
+                "path": "::edit and save",
+                "id": "5c0f4a7129ee7bde9c9ee204b16fa878",
+                "groups": {},
+                "checks": {
+                    "read profile: 200": {
+                        "id": "1e360a5fb1da3ff5c8d2131143040b85",
+                        "passes": 223,
+                        "fails": 0,
+                        "name": "read profile: 200",
+                        "path": "::edit and save::read profile: 200"
+                    },
+                    "save: 200": {
+                        "fails": 0,
+                        "name": "save: 200",
+                        "path": "::edit and save::save: 200",
+                        "id": "f4d34b362fa378b822f6831586467216",
+                        "passes": 223
+                    },
+                    "save: version went up by one": {
+                        "id": "efbc45d598faa8d7b7f31776b65566b7",
+                        "passes": 223,
+                        "fails": 0,
+                        "name": "save: version went up by one",
+                        "path": "::edit and save::save: version went up by one"
+                    },
+                    "save front desk: 200": {
+                        "name": "save front desk: 200",
+                        "path": "::edit and save::save front desk: 200",
+                        "id": "22be4d1696f43ef9fedbcc95e4292551",
+                        "passes": 223,
+                        "fails": 0
+                    }
+                },
+                "name": "edit and save"
+            }
+        }
+    }
+}

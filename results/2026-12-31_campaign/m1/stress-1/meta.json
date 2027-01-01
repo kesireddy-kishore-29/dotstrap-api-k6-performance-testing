@@ -1,0 +1,9 @@
+{
+    "run":  1,
+    "endedAt":  "2026-12-31T14:56:10.5190370+05:30",
+    "exitCode":  0,
+    "profile":  "stress",
+    "env":  "local",
+    "module":  "m1",
+    "startedAt":  "2026-12-31T14:54:14.4313995+05:30"
+}

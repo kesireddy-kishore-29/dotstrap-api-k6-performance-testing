@@ -1,0 +1,58 @@
+﻿
+
+  █ THRESHOLDS 
+
+    checks
+    ✓ 'rate>0.99' rate=100.00%
+
+    http_req_duration{endpoint:read_profile}
+    ✓ 'p(95)<600' p(95)=37.37ms
+
+    http_req_duration{endpoint:save_front_desk}
+    ✓ 'p(95)<1000' p(95)=105.73ms
+
+    http_req_duration{endpoint:save_links}
+    ✓ 'p(95)<1000' p(95)=110.85ms
+    ✓ 'p(99)<2000' p(99)=132.22ms
+
+    http_req_failed
+    ✓ 'rate<0.01' rate=0.00%
+
+
+  █ TOTAL RESULTS 
+
+    checks_total.......: 18987   164.968051/s
+    checks_succeeded...: 100.00% 18987 out of 18987
+    checks_failed......: 0.00%   0 out of 18987
+
+    ✓ read profile: 200
+    ✓ save: 200
+    ✓ save: version went up by one
+    ✓ save front desk: 200
+    ✓ stale save: refused with 409
+
+    CUSTOM
+    expected_conflicts_409...........: 899    7.810938/s
+    save_duration....................: avg=80.95ms  min=20.09ms med=82.33ms max=1.31s    p(90)=101.67ms p(95)=110.85ms
+
+    HTTP
+    http_req_duration................: avg=51.43ms  min=505.6µs med=36.47ms max=1.31s    p(90)=90.16ms  p(95)=98.57ms 
+      { endpoint:read_profile }......: avg=26.15ms  min=505.6µs med=25.29ms max=455.5ms  p(90)=34.04ms  p(95)=37.37ms 
+      { endpoint:save_front_desk }...: avg=76.67ms  min=21.76ms med=77.89ms max=462.49ms p(90)=96.17ms  p(95)=105.73ms
+      { endpoint:save_links }........: avg=80.95ms  min=20.09ms med=82.33ms max=1.31s    p(90)=101.67ms p(95)=110.85ms
+      { expected_response:true }.....: avg=51.43ms  min=505.6µs med=36.47ms max=1.31s    p(90)=90.16ms  p(95)=98.57ms 
+    http_req_failed..................: 0.00%  0 out of 18987
+    http_reqs........................: 18987  164.968051/s
+
+    EXECUTION
+    iteration_duration...............: avg=217.45ms min=70.77ms med=220ms   max=1.45s    p(90)=268.92ms p(95)=290.26ms
+    iterations.......................: 4522   39.289278/s
+    vus..............................: 1      min=1          max=10
+    vus_max..........................: 10     min=10         max=10
+
+    NETWORK
+    data_received....................: 8.4 MB 73 kB/s
+    data_sent........................: 21 MB  181 kB/s
+
+
+

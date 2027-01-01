@@ -1,0 +1,9 @@
+m1-public-profile-load exit=0
+m2-session-dashboard-load exit=0
+m3-profile-editing-load exit=0
+m1-public-profile-stress exit=0
+m2-session-dashboard-stress exit=0
+m3-profile-editing-stress exit=0
+m1-public-profile-stress-nothink exit=0
+m2-session-dashboard-stress-nothink exit=99
+m3-profile-editing-stress-nothink exit=0

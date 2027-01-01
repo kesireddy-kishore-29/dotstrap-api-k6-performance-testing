@@ -1,0 +1,402 @@
+{
+  "campaign": "2026-12-31_campaign",
+  "generatedFrom": "D:\\RecruitCRM-Assignment\\Assignment-B\\results\\2026-12-31_campaign",
+  "environment": {
+    "description": "Dotstrap backend on this machine, database = Firestore emulator",
+    "baseUrl": "http://localhost:8787",
+    "backendPort": 8787,
+    "emulatorPort": 8080,
+    "projectDir": "../../dotstrap-ui-design",
+    "firebaseAuthProject": "dotstrap-in-dev",
+    "emulatorProject": "demo-dotstrap-in",
+    "rateLimitPerMinute": 1000000,
+    "rateLimitGlobalPerMinute": 10000000
+  },
+  "scenarios": [
+    {
+      "module": "m1",
+      "moduleName": "Public Profile",
+      "profile": "smoke",
+      "type": "Smoke",
+      "id": "PT-M1-SMOKE",
+      "objective": "Proves the script and the application work before any load. Not a measurement. Module goal: Keep the page behind every shared profile link fast and correct as concurrent visitors grow; unknown handles answer 404 cleanly; no private data leaks.",
+      "workflow": "A visitor opens dotstrap.com/<handle>: the browser asks for that person's public profile. Occasionally mistypes a handle (10 %). A monitor calls the health endpoint (5 %).",
+      "routes": "GET /api/v1/profiles/:handle; GET /api/v1/profiles/<unknown>; GET /healthz",
+      "data": "10 seeded accounts (perfuser01-10), one chosen at random per iteration. No token.",
+      "load": "30s to 1 VUs; think time 1-3 s; repeats 1",
+      "acceptance": "error rate < 1 %; checks > 99 %; profile p95 < 500 ms, p99 < 1000 ms; health p95 < 200 ms  [PROPOSED thresholds, not ratified requirements]",
+      "observations": "1 run(s): 19 requests, 0.6 req/s, peak 1 VUs. Latency (median of runs): avg 8.7 ms, median 2.7 ms, p90 21.9 ms, p95 25.1 ms, p99 26.9 ms, max 27.3 ms. Failed requests 0.00 %; checks passed 100.00 %. Average CPU in cores busy (time-weighted): backend 0.01, emulator 0.01, k6 0.02; whole-machine CPU 20 % avg of sampled moments, 26 % highest sample.",
+      "status": "PASS (1/1 run)",
+      "exitCodes": [
+        0
+      ]
+    },
+    {
+      "module": "m1",
+      "moduleName": "Public Profile",
+      "profile": "baseline",
+      "type": "Baseline",
+      "id": "PT-M1-BASELINE",
+      "objective": "One user alone: the best-case reference every other run is compared against. Module goal: Keep the page behind every shared profile link fast and correct as concurrent visitors grow; unknown handles answer 404 cleanly; no private data leaks.",
+      "workflow": "A visitor opens dotstrap.com/<handle>: the browser asks for that person's public profile. Occasionally mistypes a handle (10 %). A monitor calls the health endpoint (5 %).",
+      "routes": "GET /api/v1/profiles/:handle; GET /api/v1/profiles/<unknown>; GET /healthz",
+      "data": "10 seeded accounts (perfuser01-10), one chosen at random per iteration. No token.",
+      "load": "90s to 1 VUs; think time 1-3 s; repeats 1",
+      "acceptance": "error rate < 1 %; checks > 99 %; profile p95 < 500 ms, p99 < 1000 ms; health p95 < 200 ms  [PROPOSED thresholds, not ratified requirements]",
+      "observations": "1 run(s): 54 requests, 0.6 req/s, peak 1 VUs. Latency (median of runs): avg 6.7 ms, median 2.7 ms, p90 21.0 ms, p95 22.2 ms, p99 24.6 ms, max 27.0 ms. Failed requests 0.00 %; checks passed 100.00 %. Average CPU in cores busy (time-weighted): backend 0.00, emulator 0.01, k6 0.00; whole-machine CPU 20 % avg of sampled moments, 33 % highest sample.",
+      "status": "PASS (1/1 run)",
+      "exitCodes": [
+        0
+      ]
+    },
+    {
+      "module": "m1",
+      "moduleName": "Public Profile",
+      "profile": "load",
+      "type": "Load",
+      "id": "PT-M1-LOAD",
+      "objective": "Expected busy-period traffic (proposed: 20 concurrent users). Pass/fail run. Repeated to measure run-to-run variation. Module goal: Keep the page behind every shared profile link fast and correct as concurrent visitors grow; unknown handles answer 404 cleanly; no private data leaks.",
+      "workflow": "A visitor opens dotstrap.com/<handle>: the browser asks for that person's public profile. Occasionally mistypes a handle (10 %). A monitor calls the health endpoint (5 %).",
+      "routes": "GET /api/v1/profiles/:handle; GET /api/v1/profiles/<unknown>; GET /healthz",
+      "data": "10 seeded accounts (perfuser01-10), one chosen at random per iteration. No token.",
+      "load": "30s to 20 VUs, 90s to 20 VUs, 15s to 0 VUs; think time 1-3 s; repeats 3",
+      "acceptance": "error rate < 1 %; checks > 99 %; profile p95 < 500 ms, p99 < 1000 ms; health p95 < 200 ms  [PROPOSED thresholds, not ratified requirements]",
+      "observations": "3 run(s): 1,300 requests, 9.5 req/s, peak 20 VUs. Latency (median of runs): avg 3.3 ms, median 2.0 ms, p90 7.6 ms, p95 15.0 ms, p99 21.3 ms, max 27.1 ms. Failed requests 0.00 %; checks passed 100.00 %. Average CPU in cores busy (time-weighted): backend 0.02, emulator 0.02, k6 0.02; whole-machine CPU 17 % avg of sampled moments, 50 % highest sample.",
+      "status": "PASS (3/3 runs)",
+      "exitCodes": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "module": "m1",
+      "moduleName": "Public Profile",
+      "profile": "stress",
+      "type": "Stress",
+      "id": "PT-M1-STRESS",
+      "objective": "Ramp far past expected traffic with no pauses between requests, to find the throughput ceiling and what degrades first. Module goal: Keep the page behind every shared profile link fast and correct as concurrent visitors grow; unknown handles answer 404 cleanly; no private data leaks.",
+      "workflow": "A visitor opens dotstrap.com/<handle>: the browser asks for that person's public profile. Occasionally mistypes a handle (10 %). A monitor calls the health endpoint (5 %).",
+      "routes": "GET /api/v1/profiles/:handle; GET /api/v1/profiles/<unknown>; GET /healthz",
+      "data": "10 seeded accounts (perfuser01-10), one chosen at random per iteration. No token.",
+      "load": "20s to 10 VUs, 20s to 25 VUs, 20s to 50 VUs, 20s to 100 VUs, 20s to 150 VUs, 15s to 0 VUs; think time none; repeats 1",
+      "acceptance": "error rate < 5 %, checks > 95 %; latency observed, not enforced  [survival criteria proposed by tester]",
+      "observations": "1 run(s): 121,651 requests, 1,057.8 req/s, peak 150 VUs. Latency (median of runs): avg 51.5 ms, median 36.3 ms, p90 101 ms, p95 122 ms, p99 316 ms, max 471 ms. Failed requests 0.00 %; checks passed 100.00 %. Average CPU in cores busy (time-weighted): backend 0.92, emulator 0.27, k6 0.96; whole-machine CPU 51 % avg of sampled moments, 63 % highest sample.",
+      "status": "OBSERVED (survived; 1 run)",
+      "exitCodes": [
+        0
+      ]
+    },
+    {
+      "module": "m1",
+      "moduleName": "Public Profile",
+      "profile": "spike-flood",
+      "type": "Spike (flood)",
+      "id": "PT-M1-SPIKE-FLOOD",
+      "objective": "Closed-model flood: 5 users jump to 100 users, no pauses, then back to 5. Shows whether the service survives a sudden crowd. Limits: the 'normal' 5-user phases already saturate the backend (no pauses) and users ramping down finish their current iteration, so this run cannot say how quickly latency recovers; use 'spike' for that. Module goal: Keep the page behind every shared profile link fast and correct as concurrent visitors grow; unknown handles answer 404 cleanly; no private data leaks.",
+      "workflow": "A visitor opens dotstrap.com/<handle>: the browser asks for that person's public profile. Occasionally mistypes a handle (10 %). A monitor calls the health endpoint (5 %).",
+      "routes": "GET /api/v1/profiles/:handle; GET /api/v1/profiles/<unknown>; GET /healthz",
+      "data": "10 seeded accounts (perfuser01-10), one chosen at random per iteration. No token.",
+      "load": "20s to 5 VUs, 5s to 100 VUs, 30s to 100 VUs, 5s to 5 VUs, 40s to 5 VUs; think time none; repeats 1",
+      "acceptance": "error rate < 5 %, checks > 95 %; latency observed, not enforced  [survival criteria proposed by tester]",
+      "observations": "1 run(s): 106,529 requests, 1,065.2 req/s, peak 100 VUs. Latency (median of runs): avg 35.2 ms, median 5.2 ms, p90 78.1 ms, p95 96.1 ms, p99 265 ms, max 567 ms. Failed requests 0.00 %; checks passed 100.00 %. Average CPU in cores busy (time-weighted): backend 0.90, emulator 0.10, k6 0.95; whole-machine CPU 47 % avg of sampled moments, 55 % highest sample.",
+      "status": "OBSERVED (survived; 1 run)",
+      "exitCodes": [
+        0
+      ]
+    },
+    {
+      "module": "m1",
+      "moduleName": "Public Profile",
+      "profile": "spike",
+      "type": "Spike",
+      "id": "PT-M1-SPIKE",
+      "objective": "Open-model spike: a steady arrival rate of workflow iterations, a sudden surge above what the backend sustained in the stress runs (about 1.1 to 1.6 times, per module), then back to the steady rate. Arrivals continue whether or not the server keeps up, so latency after the surge shows how quickly a backlog drains. Rates per module are in config/modules.json (arrival). Module goal: Keep the page behind every shared profile link fast and correct as concurrent visitors grow; unknown handles answer 404 cleanly; no private data leaks.",
+      "workflow": "A visitor opens dotstrap.com/<handle>: the browser asks for that person's public profile. Occasionally mistypes a handle (10 %). A monitor calls the health endpoint (5 %).",
+      "routes": "GET /api/v1/profiles/:handle; GET /api/v1/profiles/<unknown>; GET /healthz",
+      "data": "10 seeded accounts (perfuser01-10), one chosen at random per iteration. No token.",
+      "load": "20s at 100 iterations/s, 5s at 1000 iterations/s, 30s at 1000 iterations/s, 5s at 100 iterations/s, 10s at 100 iterations/s, 15s at 100 iterations/s, 15s at 100 iterations/s (open model: arrivals continue regardless of server speed; up to 300 VUs); no think time; repeats 1",
+      "acceptance": "error rate < 5 %, checks > 95 %; latency observed, not enforced  [survival criteria proposed by tester]",
+      "observations": "1 run(s): 33,718 requests, 337.2 req/s, peak 300 VUs. Latency (median of runs): avg 300 ms, median 351 ms, p90 447 ms, p95 720 ms, p99 988 ms, max 1.28 s. Failed requests 0.00 %; checks passed 100.00 %. Average CPU in cores busy (time-weighted): backend 0.48, emulator 0.03, k6 0.51; whole-machine CPU 42 % avg of sampled moments, 61 % highest sample.",
+      "status": "OBSERVED (survived; 1 run)",
+      "exitCodes": [
+        0
+      ]
+    },
+    {
+      "module": "m1",
+      "moduleName": "Public Profile",
+      "profile": "soak",
+      "type": "Endurance / soak",
+      "id": "PT-M1-SOAK",
+      "objective": "Sustained moderate-high traffic (proposed: 60 users, 3x load) for 10 minutes in five 2-minute windows, to detect latency drift, errors or memory growth over time. Module goal: Keep the page behind every shared profile link fast and correct as concurrent visitors grow; unknown handles answer 404 cleanly; no private data leaks.",
+      "workflow": "A visitor opens dotstrap.com/<handle>: the browser asks for that person's public profile. Occasionally mistypes a handle (10 %). A monitor calls the health endpoint (5 %).",
+      "routes": "GET /api/v1/profiles/:handle; GET /api/v1/profiles/<unknown>; GET /healthz",
+      "data": "10 seeded accounts (perfuser01-10), one chosen at random per iteration. No token.",
+      "load": "30s to 60 VUs, 2m to 60 VUs, 2m to 60 VUs, 2m to 60 VUs, 2m to 60 VUs, 2m to 60 VUs, 15s to 0 VUs; think time 1-3 s; repeats 1",
+      "acceptance": "error rate < 1 %; checks > 99 %; profile p95 < 500 ms, p99 < 1000 ms; health p95 < 200 ms  [PROPOSED thresholds, not ratified requirements]",
+      "observations": "1 run(s): 21,385 requests, 33.1 req/s, peak 60 VUs. Latency (median of runs): avg 2.7 ms, median 1.8 ms, p90 3.1 ms, p95 10.5 ms, p99 18.9 ms, max 49.0 ms. Failed requests 0.00 %; checks passed 100.00 %. Average CPU in cores busy (time-weighted): backend 0.05, emulator 0.01, k6 0.07; whole-machine CPU 20 % avg of sampled moments, 72 % highest sample.",
+      "status": "PASS (1/1 run)",
+      "exitCodes": [
+        0
+      ]
+    },
+    {
+      "module": "m2",
+      "moduleName": "Session & Dashboard",
+      "profile": "smoke",
+      "type": "Smoke",
+      "id": "PT-M2-SMOKE",
+      "objective": "Proves the script and the application work before any load. Not a measurement. Module goal: Measure the cost of opening the app as a signed-in owner (five calls) including per-request token verification, and confirm missing or tampered tokens are always refused.",
+      "workflow": "An owner opens the dashboard: GET /session, then four reads in parallel (profile, front desk, capabilities, credits rate card). 5 % of iterations also send a request with no token and one with a tampered token.",
+      "routes": "GET /api/v1/session; GET /api/v1/me/profile; GET /api/v1/me/front-desk; GET /api/v1/me/capabilities; GET /api/v1/me/credits/rate-card",
+      "data": "10 seeded accounts, each with a real Google-signed 1-hour ID token. One VU = one account (wrapping around when VUs exceed accounts).",
+      "load": "30s to 1 VUs; think time 2-5 s; repeats 1",
+      "acceptance": "error rate < 1 %; checks > 99 %; session p95 < 400 ms; me_profile p95 < 600 ms; front_desk p95 < 600 ms; capabilities p95 < 800 ms; rate_card p95 < 400 ms; dashboard_load_duration p95 < 2000 ms  [PROPOSED thresholds, not ratified requirements]",
+      "observations": "1 run(s): 42 requests, 1.4 req/s, peak 1 VUs. Latency (median of runs): avg 30.7 ms, median 21.4 ms, p90 30.8 ms, p95 34.5 ms, p99 269 ms, max 429 ms. Failed requests 0.00 %; checks passed 100.00 %. Average CPU in cores busy (time-weighted): backend 0.02, emulator 0.01, k6 0.02; whole-machine CPU 18 % avg of sampled moments, 23 % highest sample.",
+      "status": "PASS (1/1 run)",
+      "exitCodes": [
+        0
+      ]
+    },
+    {
+      "module": "m2",
+      "moduleName": "Session & Dashboard",
+      "profile": "baseline",
+      "type": "Baseline",
+      "id": "PT-M2-BASELINE",
+      "objective": "One user alone: the best-case reference every other run is compared against. Module goal: Measure the cost of opening the app as a signed-in owner (five calls) including per-request token verification, and confirm missing or tampered tokens are always refused.",
+      "workflow": "An owner opens the dashboard: GET /session, then four reads in parallel (profile, front desk, capabilities, credits rate card). 5 % of iterations also send a request with no token and one with a tampered token.",
+      "routes": "GET /api/v1/session; GET /api/v1/me/profile; GET /api/v1/me/front-desk; GET /api/v1/me/capabilities; GET /api/v1/me/credits/rate-card",
+      "data": "10 seeded accounts, each with a real Google-signed 1-hour ID token. One VU = one account (wrapping around when VUs exceed accounts).",
+      "load": "90s to 1 VUs; think time 2-5 s; repeats 1",
+      "acceptance": "error rate < 1 %; checks > 99 %; session p95 < 400 ms; me_profile p95 < 600 ms; front_desk p95 < 600 ms; capabilities p95 < 800 ms; rate_card p95 < 400 ms; dashboard_load_duration p95 < 2000 ms  [PROPOSED thresholds, not ratified requirements]",
+      "observations": "1 run(s): 141 requests, 1.5 req/s, peak 1 VUs. Latency (median of runs): avg 26.5 ms, median 24.2 ms, p90 34.2 ms, p95 35.8 ms, p99 45.3 ms, max 434 ms. Failed requests 0.00 %; checks passed 100.00 %. Average CPU in cores busy (time-weighted): backend 0.02, emulator 0.01, k6 0.01; whole-machine CPU 15 % avg of sampled moments, 22 % highest sample.",
+      "status": "PASS (1/1 run)",
+      "exitCodes": [
+        0
+      ]
+    },
+    {
+      "module": "m2",
+      "moduleName": "Session & Dashboard",
+      "profile": "load",
+      "type": "Load",
+      "id": "PT-M2-LOAD",
+      "objective": "Expected busy-period traffic (proposed: 20 concurrent users). Pass/fail run. Repeated to measure run-to-run variation. Module goal: Measure the cost of opening the app as a signed-in owner (five calls) including per-request token verification, and confirm missing or tampered tokens are always refused.",
+      "workflow": "An owner opens the dashboard: GET /session, then four reads in parallel (profile, front desk, capabilities, credits rate card). 5 % of iterations also send a request with no token and one with a tampered token.",
+      "routes": "GET /api/v1/session; GET /api/v1/me/profile; GET /api/v1/me/front-desk; GET /api/v1/me/capabilities; GET /api/v1/me/credits/rate-card",
+      "data": "10 seeded accounts, each with a real Google-signed 1-hour ID token. One VU = one account (wrapping around when VUs exceed accounts).",
+      "load": "30s to 20 VUs, 90s to 20 VUs, 15s to 0 VUs; think time 2-5 s; repeats 3",
+      "acceptance": "error rate < 1 %; checks > 99 %; session p95 < 400 ms; me_profile p95 < 600 ms; front_desk p95 < 600 ms; capabilities p95 < 800 ms; rate_card p95 < 400 ms; dashboard_load_duration p95 < 2000 ms  [PROPOSED thresholds, not ratified requirements]",
+      "observations": "3 run(s): 3,278 requests, 23.6 req/s, peak 20 VUs. Latency (median of runs): avg 26.0 ms, median 22.1 ms, p90 36.6 ms, p95 42.7 ms, p99 81.9 ms, max 547 ms. Failed requests 0.00 %; checks passed 100.00 %. Average CPU in cores busy (time-weighted): backend 0.18, emulator 0.06, k6 0.03; whole-machine CPU 23 % avg of sampled moments, 53 % highest sample.",
+      "status": "PASS (3/3 runs)",
+      "exitCodes": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "module": "m2",
+      "moduleName": "Session & Dashboard",
+      "profile": "stress",
+      "type": "Stress",
+      "id": "PT-M2-STRESS",
+      "objective": "Ramp far past expected traffic with no pauses between requests, to find the throughput ceiling and what degrades first. Module goal: Measure the cost of opening the app as a signed-in owner (five calls) including per-request token verification, and confirm missing or tampered tokens are always refused.",
+      "workflow": "An owner opens the dashboard: GET /session, then four reads in parallel (profile, front desk, capabilities, credits rate card). 5 % of iterations also send a request with no token and one with a tampered token.",
+      "routes": "GET /api/v1/session; GET /api/v1/me/profile; GET /api/v1/me/front-desk; GET /api/v1/me/capabilities; GET /api/v1/me/credits/rate-card",
+      "data": "10 seeded accounts, each with a real Google-signed 1-hour ID token. One VU = one account (wrapping around when VUs exceed accounts).",
+      "load": "20s to 10 VUs, 20s to 25 VUs, 20s to 50 VUs, 20s to 100 VUs, 20s to 150 VUs, 15s to 0 VUs; think time none; repeats 1",
+      "acceptance": "error rate < 5 %, checks > 95 %; latency observed, not enforced  [survival criteria proposed by tester]",
+      "observations": "1 run(s): 22,644 requests, 196.9 req/s, peak 150 VUs. Latency (median of runs): avg 589 ms, median 380 ms, p90 1.48 s, p95 1.77 s, p99 2.36 s, max 3.45 s. Failed requests 0.00 %; checks passed 100.00 %. Average CPU in cores busy (time-weighted): backend 0.99, emulator 0.26, k6 0.21; whole-machine CPU 44 % avg of sampled moments, 73 % highest sample.",
+      "status": "OBSERVED (survived; 1 run)",
+      "exitCodes": [
+        0
+      ]
+    },
+    {
+      "module": "m2",
+      "moduleName": "Session & Dashboard",
+      "profile": "spike-flood",
+      "type": "Spike (flood)",
+      "id": "PT-M2-SPIKE-FLOOD",
+      "objective": "Closed-model flood: 5 users jump to 100 users, no pauses, then back to 5. Shows whether the service survives a sudden crowd. Limits: the 'normal' 5-user phases already saturate the backend (no pauses) and users ramping down finish their current iteration, so this run cannot say how quickly latency recovers; use 'spike' for that. Module goal: Measure the cost of opening the app as a signed-in owner (five calls) including per-request token verification, and confirm missing or tampered tokens are always refused.",
+      "workflow": "An owner opens the dashboard: GET /session, then four reads in parallel (profile, front desk, capabilities, credits rate card). 5 % of iterations also send a request with no token and one with a tampered token.",
+      "routes": "GET /api/v1/session; GET /api/v1/me/profile; GET /api/v1/me/front-desk; GET /api/v1/me/capabilities; GET /api/v1/me/credits/rate-card",
+      "data": "10 seeded accounts, each with a real Google-signed 1-hour ID token. One VU = one account (wrapping around when VUs exceed accounts).",
+      "load": "20s to 5 VUs, 5s to 100 VUs, 30s to 100 VUs, 5s to 5 VUs, 40s to 5 VUs; think time none; repeats 1",
+      "acceptance": "error rate < 5 %, checks > 95 %; latency observed, not enforced  [survival criteria proposed by tester]",
+      "observations": "1 run(s): 17,654 requests, 176.4 req/s, peak 100 VUs. Latency (median of runs): avg 447 ms, median 90.4 ms, p90 1.24 s, p95 1.48 s, p99 1.86 s, max 3.01 s. Failed requests 0.00 %; checks passed 100.00 %. Average CPU in cores busy (time-weighted): backend 0.98, emulator 0.23, k6 0.20; whole-machine CPU 39 % avg of sampled moments, 46 % highest sample.",
+      "status": "OBSERVED (survived; 1 run)",
+      "exitCodes": [
+        0
+      ]
+    },
+    {
+      "module": "m2",
+      "moduleName": "Session & Dashboard",
+      "profile": "spike",
+      "type": "Spike",
+      "id": "PT-M2-SPIKE",
+      "objective": "Open-model spike: a steady arrival rate of workflow iterations, a sudden surge above what the backend sustained in the stress runs (about 1.1 to 1.6 times, per module), then back to the steady rate. Arrivals continue whether or not the server keeps up, so latency after the surge shows how quickly a backlog drains. Rates per module are in config/modules.json (arrival). Module goal: Measure the cost of opening the app as a signed-in owner (five calls) including per-request token verification, and confirm missing or tampered tokens are always refused.",
+      "workflow": "An owner opens the dashboard: GET /session, then four reads in parallel (profile, front desk, capabilities, credits rate card). 5 % of iterations also send a request with no token and one with a tampered token.",
+      "routes": "GET /api/v1/session; GET /api/v1/me/profile; GET /api/v1/me/front-desk; GET /api/v1/me/capabilities; GET /api/v1/me/credits/rate-card",
+      "data": "10 seeded accounts, each with a real Google-signed 1-hour ID token. One VU = one account (wrapping around when VUs exceed accounts).",
+      "load": "20s at 6 iterations/s, 5s at 60 iterations/s, 30s at 60 iterations/s, 5s at 6 iterations/s, 10s at 6 iterations/s, 15s at 6 iterations/s, 15s at 6 iterations/s (open model: arrivals continue regardless of server speed; up to 300 VUs); no think time; repeats 1",
+      "acceptance": "error rate < 5 %, checks > 95 %; latency observed, not enforced  [survival criteria proposed by tester]",
+      "observations": "1 run(s): 8,731 requests, 87.3 req/s, peak 300 VUs. Latency (median of runs): avg 2.24 s, median 2.08 s, p90 4.77 s, p95 5.65 s, p99 6.11 s, max 7.59 s. Failed requests 0.00 %; checks passed 100.00 %. Average CPU in cores busy (time-weighted): backend 0.61, emulator 0.11, k6 0.22; whole-machine CPU 38 % avg of sampled moments, 56 % highest sample.",
+      "status": "OBSERVED (survived; 1 run)",
+      "exitCodes": [
+        0
+      ]
+    },
+    {
+      "module": "m2",
+      "moduleName": "Session & Dashboard",
+      "profile": "soak",
+      "type": "Endurance / soak",
+      "id": "PT-M2-SOAK",
+      "objective": "Sustained moderate-high traffic (proposed: 60 users, 3x load) for 10 minutes in five 2-minute windows, to detect latency drift, errors or memory growth over time. Module goal: Measure the cost of opening the app as a signed-in owner (five calls) including per-request token verification, and confirm missing or tampered tokens are always refused.",
+      "workflow": "An owner opens the dashboard: GET /session, then four reads in parallel (profile, front desk, capabilities, credits rate card). 5 % of iterations also send a request with no token and one with a tampered token.",
+      "routes": "GET /api/v1/session; GET /api/v1/me/profile; GET /api/v1/me/front-desk; GET /api/v1/me/capabilities; GET /api/v1/me/credits/rate-card",
+      "data": "10 seeded accounts, each with a real Google-signed 1-hour ID token. One VU = one account (wrapping around when VUs exceed accounts).",
+      "load": "30s to 60 VUs, 2m to 60 VUs, 2m to 60 VUs, 2m to 60 VUs, 2m to 60 VUs, 2m to 60 VUs, 15s to 0 VUs; think time 2-5 s; repeats 2",
+      "acceptance": "error rate < 1 %; checks > 99 %; session p95 < 400 ms; me_profile p95 < 600 ms; front_desk p95 < 600 ms; capabilities p95 < 800 ms; rate_card p95 < 400 ms; dashboard_load_duration p95 < 2000 ms  [PROPOSED thresholds, not ratified requirements]",
+      "observations": "2 run(s): 53,049 requests, 82.0 req/s, peak 60 VUs. Latency (median of runs): avg 45.0 ms, median 30.4 ms, p90 78.2 ms, p95 118 ms, p99 309 ms, max 1.44 s. Failed requests 0.00 %; checks passed 100.00 %. Average CPU in cores busy (time-weighted): backend 0.57, emulator 0.17, k6 0.08; whole-machine CPU 33 % avg of sampled moments, 84 % highest sample.",
+      "status": "PASS (2/2 runs)",
+      "exitCodes": [
+        0,
+        0
+      ]
+    },
+    {
+      "module": "m3",
+      "moduleName": "Profile Editing",
+      "profile": "smoke",
+      "type": "Smoke",
+      "id": "PT-M3-SMOKE",
+      "objective": "Proves the script and the application work before any load. Not a measurement. Module goal: Measure version-guarded write latency, confirm every save raises the version by exactly one, and that a stale save is refused with 409 instead of overwriting.",
+      "workflow": "An owner reads their profile, saves it (version-guarded write), reads and saves their front-desk settings. In 20 % of iterations they also attempt a save with an old version, which must be refused.",
+      "routes": "GET /api/v1/me/profile; PUT /api/v1/me/links; GET /api/v1/me/front-desk; PUT /api/v1/me/front-desk",
+      "data": "10 seeded accounts. VUs are capped at the number of accounts because two VUs on one account would conflict with each other.",
+      "load": "30s to 1 VUs; think time 3-7 s; repeats 1",
+      "acceptance": "error rate < 1 %; checks > 99 %; read_profile p95 < 600 ms; save_links p95 < 1000 ms, p99 < 2000 ms; save_front_desk p95 < 1000 ms  [PROPOSED thresholds, not ratified requirements]",
+      "observations": "1 run(s): 31 requests, 0.9 req/s, peak 1 VUs. Latency (median of runs): avg 69.6 ms, median 53.5 ms, p90 117 ms, p95 123 ms, p99 334 ms, max 422 ms. Failed requests 0.00 %; checks passed 100.00 %. Average CPU in cores busy (time-weighted): backend 0.03, emulator 0.02, k6 0.01; whole-machine CPU 14 % avg of sampled moments, 15 % highest sample.",
+      "status": "PASS (1/1 run)",
+      "exitCodes": [
+        0
+      ]
+    },
+    {
+      "module": "m3",
+      "moduleName": "Profile Editing",
+      "profile": "baseline",
+      "type": "Baseline",
+      "id": "PT-M3-BASELINE",
+      "objective": "One user alone: the best-case reference every other run is compared against. Module goal: Measure version-guarded write latency, confirm every save raises the version by exactly one, and that a stale save is refused with 409 instead of overwriting.",
+      "workflow": "An owner reads their profile, saves it (version-guarded write), reads and saves their front-desk settings. In 20 % of iterations they also attempt a save with an old version, which must be refused.",
+      "routes": "GET /api/v1/me/profile; PUT /api/v1/me/links; GET /api/v1/me/front-desk; PUT /api/v1/me/front-desk",
+      "data": "10 seeded accounts. VUs are capped at the number of accounts because two VUs on one account would conflict with each other.",
+      "load": "90s to 1 VUs; think time 3-7 s; repeats 1",
+      "acceptance": "error rate < 1 %; checks > 99 %; read_profile p95 < 600 ms; save_links p95 < 1000 ms, p99 < 2000 ms; save_front_desk p95 < 1000 ms  [PROPOSED thresholds, not ratified requirements]",
+      "observations": "1 run(s): 77 requests, 0.8 req/s, peak 1 VUs. Latency (median of runs): avg 56.4 ms, median 49.0 ms, p90 94.6 ms, p95 103 ms, p99 189 ms, max 414 ms. Failed requests 0.00 %; checks passed 100.00 %. Average CPU in cores busy (time-weighted): backend 0.02, emulator 0.01, k6 0.00; whole-machine CPU 18 % avg of sampled moments, 41 % highest sample.",
+      "status": "PASS (1/1 run)",
+      "exitCodes": [
+        0
+      ]
+    },
+    {
+      "module": "m3",
+      "moduleName": "Profile Editing",
+      "profile": "load",
+      "type": "Load",
+      "id": "PT-M3-LOAD",
+      "objective": "Expected busy-period traffic (proposed: 20 concurrent users). Pass/fail run. Repeated to measure run-to-run variation. Module goal: Measure version-guarded write latency, confirm every save raises the version by exactly one, and that a stale save is refused with 409 instead of overwriting.",
+      "workflow": "An owner reads their profile, saves it (version-guarded write), reads and saves their front-desk settings. In 20 % of iterations they also attempt a save with an old version, which must be refused.",
+      "routes": "GET /api/v1/me/profile; PUT /api/v1/me/links; GET /api/v1/me/front-desk; PUT /api/v1/me/front-desk",
+      "data": "10 seeded accounts. VUs are capped at the number of accounts because two VUs on one account would conflict with each other.",
+      "load": "30s to 10 VUs, 90s to 10 VUs, 15s to 0 VUs; think time 3-7 s; repeats 3",
+      "acceptance": "error rate < 1 %; checks > 99 %; read_profile p95 < 600 ms; save_links p95 < 1000 ms, p99 < 2000 ms; save_front_desk p95 < 1000 ms  [PROPOSED thresholds, not ratified requirements]",
+      "observations": "3 run(s): 919 requests, 6.5 req/s, peak 10 VUs. Latency (median of runs): avg 56.9 ms, median 38.0 ms, p90 101 ms, p95 113 ms, p99 387 ms, max 899 ms. Failed requests 0.00 %; checks passed 100.00 %. Average CPU in cores busy (time-weighted): backend 0.11, emulator 0.07, k6 0.01; whole-machine CPU 20 % avg of sampled moments, 35 % highest sample.",
+      "status": "PASS (3/3 runs)",
+      "exitCodes": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "module": "m3",
+      "moduleName": "Profile Editing",
+      "profile": "stress",
+      "type": "Stress",
+      "id": "PT-M3-STRESS",
+      "objective": "Ramp far past expected traffic with no pauses between requests, to find the throughput ceiling and what degrades first. Module goal: Measure version-guarded write latency, confirm every save raises the version by exactly one, and that a stale save is refused with 409 instead of overwriting.",
+      "workflow": "An owner reads their profile, saves it (version-guarded write), reads and saves their front-desk settings. In 20 % of iterations they also attempt a save with an old version, which must be refused.",
+      "routes": "GET /api/v1/me/profile; PUT /api/v1/me/links; GET /api/v1/me/front-desk; PUT /api/v1/me/front-desk",
+      "data": "10 seeded accounts. VUs are capped at the number of accounts because two VUs on one account would conflict with each other.",
+      "load": "20s to 10 VUs, 20s to 10 VUs, 20s to 10 VUs, 20s to 10 VUs, 20s to 10 VUs, 15s to 0 VUs; think time none; repeats 1",
+      "acceptance": "error rate < 5 %, checks > 95 %; latency observed, not enforced  [survival criteria proposed by tester]",
+      "observations": "1 run(s): 11,929 requests, 103.6 req/s, peak 10 VUs. Latency (median of runs): avg 82.3 ms, median 58.1 ms, p90 148 ms, p95 160 ms, p99 183 ms, max 590 ms. Failed requests 0.00 %; checks passed 100.00 %. Average CPU in cores busy (time-weighted): backend 1.00, emulator 0.53, k6 0.09; whole-machine CPU 43 % avg of sampled moments, 62 % highest sample.",
+      "status": "OBSERVED (survived; 1 run)",
+      "exitCodes": [
+        0
+      ]
+    },
+    {
+      "module": "m3",
+      "moduleName": "Profile Editing",
+      "profile": "spike-flood",
+      "type": "Spike (flood)",
+      "id": "PT-M3-SPIKE-FLOOD",
+      "objective": "Closed-model flood: 5 users jump to 100 users, no pauses, then back to 5. Shows whether the service survives a sudden crowd. Limits: the 'normal' 5-user phases already saturate the backend (no pauses) and users ramping down finish their current iteration, so this run cannot say how quickly latency recovers; use 'spike' for that. Module goal: Measure version-guarded write latency, confirm every save raises the version by exactly one, and that a stale save is refused with 409 instead of overwriting.",
+      "workflow": "An owner reads their profile, saves it (version-guarded write), reads and saves their front-desk settings. In 20 % of iterations they also attempt a save with an old version, which must be refused.",
+      "routes": "GET /api/v1/me/profile; PUT /api/v1/me/links; GET /api/v1/me/front-desk; PUT /api/v1/me/front-desk",
+      "data": "10 seeded accounts. VUs are capped at the number of accounts because two VUs on one account would conflict with each other.",
+      "load": "20s to 5 VUs, 5s to 10 VUs, 30s to 10 VUs, 5s to 5 VUs, 40s to 5 VUs; think time none; repeats 1",
+      "acceptance": "error rate < 5 %, checks > 95 %; latency observed, not enforced  [survival criteria proposed by tester]",
+      "observations": "1 run(s): 10,021 requests, 100.0 req/s, peak 10 VUs. Latency (median of runs): avg 62.3 ms, median 49.8 ms, p90 129 ms, p95 143 ms, p99 170 ms, max 511 ms. Failed requests 0.00 %; checks passed 100.00 %. Average CPU in cores busy (time-weighted): backend 0.99, emulator 0.44, k6 0.09; whole-machine CPU 40 % avg of sampled moments, 61 % highest sample.",
+      "status": "OBSERVED (survived; 1 run)",
+      "exitCodes": [
+        0
+      ]
+    },
+    {
+      "module": "m3",
+      "moduleName": "Profile Editing",
+      "profile": "spike",
+      "type": "Spike",
+      "id": "PT-M3-SPIKE",
+      "objective": "Open-model spike: a steady arrival rate of workflow iterations, a sudden surge above what the backend sustained in the stress runs (about 1.1 to 1.6 times, per module), then back to the steady rate. Arrivals continue whether or not the server keeps up, so latency after the surge shows how quickly a backlog drains. Rates per module are in config/modules.json (arrival). Module goal: Measure version-guarded write latency, confirm every save raises the version by exactly one, and that a stale save is refused with 409 instead of overwriting.",
+      "workflow": "An owner reads their profile, saves it (version-guarded write), reads and saves their front-desk settings. In 20 % of iterations they also attempt a save with an old version, which must be refused.",
+      "routes": "GET /api/v1/me/profile; PUT /api/v1/me/links; GET /api/v1/me/front-desk; PUT /api/v1/me/front-desk",
+      "data": "10 seeded accounts. VUs are capped at the number of accounts because two VUs on one account would conflict with each other.",
+      "load": "20s at 4 iterations/s, 5s at 40 iterations/s, 30s at 40 iterations/s, 5s at 4 iterations/s, 10s at 4 iterations/s, 15s at 4 iterations/s, 15s at 4 iterations/s (open model: arrivals continue regardless of server speed; up to 10 VUs); no think time; repeats 1",
+      "acceptance": "error rate < 5 %, checks > 95 %; latency observed, not enforced  [survival criteria proposed by tester]",
+      "observations": "1 run(s): 4,839 requests, 48.4 req/s, peak 10 VUs. Latency (median of runs): avg 81.7 ms, median 59.8 ms, p90 156 ms, p95 168 ms, p99 189 ms, max 1.40 s. Failed requests 0.00 %; checks passed 100.00 %. Average CPU in cores busy (time-weighted): backend 0.58, emulator 0.21, k6 0.04; whole-machine CPU 33 % avg of sampled moments, 47 % highest sample.",
+      "status": "OBSERVED (survived; 1 run)",
+      "exitCodes": [
+        0
+      ]
+    },
+    {
+      "module": "m3",
+      "moduleName": "Profile Editing",
+      "profile": "soak",
+      "type": "Endurance / soak",
+      "id": "PT-M3-SOAK",
+      "objective": "Sustained moderate-high traffic (proposed: 60 users, 3x load) for 10 minutes in five 2-minute windows, to detect latency drift, errors or memory growth over time. Module goal: Measure version-guarded write latency, confirm every save raises the version by exactly one, and that a stale save is refused with 409 instead of overwriting.",
+      "workflow": "An owner reads their profile, saves it (version-guarded write), reads and saves their front-desk settings. In 20 % of iterations they also attempt a save with an old version, which must be refused.",
+      "routes": "GET /api/v1/me/profile; PUT /api/v1/me/links; GET /api/v1/me/front-desk; PUT /api/v1/me/front-desk",
+      "data": "10 seeded accounts. VUs are capped at the number of accounts because two VUs on one account would conflict with each other.",
+      "load": "30s to 10 VUs, 2m to 10 VUs, 2m to 10 VUs, 2m to 10 VUs, 2m to 10 VUs, 2m to 10 VUs, 15s to 0 VUs; think time 3-7 s; repeats 1",
+      "acceptance": "error rate < 1 %; checks > 99 %; read_profile p95 < 600 ms; save_links p95 < 1000 ms, p99 < 2000 ms; save_front_desk p95 < 1000 ms  [PROPOSED thresholds, not ratified requirements]",
+      "observations": "1 run(s): 4,987 requests, 7.7 req/s, peak 10 VUs. Latency (median of runs): avg 55.5 ms, median 36.3 ms, p90 99.6 ms, p95 112 ms, p99 373 ms, max 1.39 s. Failed requests 0.00 %; checks passed 100.00 %. Average CPU in cores busy (time-weighted): backend 0.10, emulator 0.05, k6 0.02; whole-machine CPU 18 % avg of sampled moments, 39 % highest sample.",
+      "status": "PASS (1/1 run)",
+      "exitCodes": [
+        0
+      ]
+    }
+  ]
+}

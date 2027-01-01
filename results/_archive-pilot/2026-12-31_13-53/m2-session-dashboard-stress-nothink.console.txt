@@ -1,0 +1,82 @@
+﻿
+
+  █ THRESHOLDS 
+
+    checks
+    ✓ 'rate>0.99' rate=100.00%
+
+    dashboard_load_duration
+    ✓ 'p(95)<2000' p(95)=1.85s
+
+    http_req_duration{endpoint:capabilities}
+    ✗ 'p(95)<800' p(95)=1.07s
+
+    http_req_duration{endpoint:front_desk}
+    ✗ 'p(95)<600' p(95)=775.92ms
+
+    http_req_duration{endpoint:me_profile}
+    ✗ 'p(95)<600' p(95)=753.41ms
+
+    http_req_duration{endpoint:rate_card}
+    ✗ 'p(95)<400' p(95)=418.09ms
+
+    http_req_duration{endpoint:session}
+    ✗ 'p(95)<400' p(95)=776.22ms
+
+    http_req_failed
+    ✓ 'rate<0.01' rate=0.00%
+
+
+  █ TOTAL RESULTS 
+
+    checks_total.......: 65220   567.068768/s
+    checks_succeeded...: 100.00% 65220 out of 65220
+    checks_failed......: 0.00%   0 out of 65220
+
+    ✓ session: 200
+    ✓ session: provisioned
+    ✓ session: own handle
+    ✓ me/profile: 200
+    ✓ me/profile: own email
+    ✓ front-desk: 200
+    ✓ capabilities: 200
+    ✓ rate-card: 200
+    ✓ no token: 401
+    ✓ tampered token: 401
+
+    CUSTOM
+    dashboard_load_duration........: avg=787.64ms min=26ms    med=604ms    max=2.41s    p(90)=1.67s    p(95)=1.85s   
+
+    HTTP
+    http_req_duration..............: avg=317.64ms min=508.6µs med=238.08ms max=1.42s    p(90)=730.11ms p(95)=846.86ms
+      { endpoint:capabilities }....: avg=456.58ms min=13.39ms med=348.25ms max=1.42s    p(90)=979.07ms p(95)=1.07s   
+      { endpoint:front_desk }......: avg=328.95ms min=8.93ms  med=250.51ms max=1.2s     p(90)=709.22ms p(95)=775.92ms
+      { endpoint:me_profile }......: avg=321.59ms min=8.17ms  med=247.75ms max=1.12s    p(90)=689.01ms p(95)=753.41ms
+      { endpoint:rate_card }.......: avg=179.61ms min=4.52ms  med=147.87ms max=769.67ms p(90)=372.22ms p(95)=418.09ms
+      { endpoint:session }.........: avg=329.93ms min=7.43ms  med=253.85ms max=1.31s    p(90)=709.07ms p(95)=776.22ms
+      { expected_response:true }...: avg=317.64ms min=508.6µs med=238.08ms max=1.42s    p(90)=730.11ms p(95)=846.86ms
+    http_req_failed................: 0.00% 0 out of 41064
+    http_reqs......................: 41064 357.039434/s
+
+    EXECUTION
+    iteration_duration.............: avg=790.99ms min=25.59ms med=609.01ms max=2.41s    p(90)=1.67s    p(95)=1.85s   
+    iterations.....................: 8052  70.009778/s
+    vus............................: 1     min=1          max=149
+    vus_max........................: 150   min=150        max=150
+
+    NETWORK
+    data_received..................: 18 MB 153 kB/s
+    data_sent......................: 43 MB 376 kB/s
+
+
+
+k6 : time="2026-12-31T14:11:23+05:30" level=error msg="thresholds on metrics 
+'http_req_duration{endpoint:capabilities}, http_req_duration{endpoint:front_desk}, 
+http_req_duration{endpoint:me_profile}, http_req_duration{endpoint:rate_card}, http_req_duration{endpoint:session}' 
+have been crossed"
+At line:5 char:3
++   k6 run --quiet -e PROFILE=stress -e THINK=0 --summary-export="$dir/ ...
++   ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (time="2026-12-3...e been crossed":String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 

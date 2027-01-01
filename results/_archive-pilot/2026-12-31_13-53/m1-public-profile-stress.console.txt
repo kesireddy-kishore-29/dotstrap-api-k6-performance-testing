@@ -1,0 +1,53 @@
+﻿
+
+  █ THRESHOLDS 
+
+    checks
+    ✓ 'rate>0.99' rate=100.00%
+
+    http_req_duration{endpoint:health}
+    ✓ 'p(95)<200' p(95)=2.04ms
+
+    http_req_duration{endpoint:profile}
+    ✓ 'p(95)<500' p(95)=2.09ms
+    ✓ 'p(99)<1000' p(99)=6.46ms
+
+    http_req_failed
+    ✓ 'rate<0.01' rate=0.00%
+
+
+  █ TOTAL RESULTS 
+
+    checks_total.......: 10243   87.55314/s
+    checks_succeeded...: 100.00% 10243 out of 10243
+    checks_failed......: 0.00%   0 out of 10243
+
+    ✓ profile: status 200
+    ✓ profile: right handle
+    ✓ profile: no private data (no email)
+    ✓ health: status 200
+    ✓ missing profile: status 404
+
+    CUSTOM
+    profile_page_duration..........: avg=1.46ms min=0s med=1.34ms max=18.89ms p(90)=1.85ms p(95)=2.09ms
+
+    HTTP
+    http_req_duration..............: avg=2.17ms min=0s med=1.37ms max=22.07ms p(90)=2.69ms p(95)=9.3ms 
+      { endpoint:health }..........: avg=1.25ms min=0s med=1.09ms max=10.4ms  p(90)=1.73ms p(95)=2.04ms
+      { endpoint:profile }.........: avg=1.46ms min=0s med=1.34ms max=18.89ms p(90)=1.85ms p(95)=2.09ms
+      { expected_response:true }...: avg=2.17ms min=0s med=1.37ms max=22.07ms p(90)=2.69ms p(95)=9.3ms 
+    http_req_failed................: 0.00%  0 out of 3733
+    http_reqs......................: 3733   31.908218/s
+
+    EXECUTION
+    iteration_duration.............: avg=1.98s  min=1s med=1.97s  max=3.1s    p(90)=2.79s  p(95)=2.89s 
+    iterations.....................: 3255   27.822461/s
+    vus............................: 1      min=1         max=149
+    vus_max........................: 150    min=150       max=150
+
+    NETWORK
+    data_received..................: 1.8 MB 16 kB/s
+    data_sent......................: 356 kB 3.0 kB/s
+
+
+

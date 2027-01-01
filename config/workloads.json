@@ -1,0 +1,252 @@
+{
+  "_comment": "Workload shapes. 'target' is the number of virtual users (VUs). Modules that own one account per VU cap the target at the number of seeded accounts. 'gate': strict = proposed latency + error thresholds are enforced (pass/fail); survival = only correctness and error rate are enforced, latency is observed. 'think': pause between user actions on (1) or off (0).",
+  "profiles": {
+    "smoke": {
+      "type": "Smoke",
+      "gate": "strict",
+      "think": true,
+      "purpose": "Proves the script and the application work before any load. Not a measurement.",
+      "stages": [
+        {
+          "duration": "30s",
+          "target": 1,
+          "phase": "smoke"
+        }
+      ]
+    },
+    "baseline": {
+      "type": "Baseline",
+      "gate": "strict",
+      "think": true,
+      "purpose": "One user alone: the best-case reference every other run is compared against.",
+      "stages": [
+        {
+          "duration": "90s",
+          "target": 1,
+          "phase": "baseline"
+        }
+      ]
+    },
+    "load": {
+      "type": "Load",
+      "gate": "strict",
+      "think": true,
+      "purpose": "Expected busy-period traffic (proposed: 20 concurrent users). Pass/fail run. Repeated to measure run-to-run variation.",
+      "stages": [
+        {
+          "duration": "30s",
+          "target": 20,
+          "phase": "ramp-up"
+        },
+        {
+          "duration": "90s",
+          "target": 20,
+          "phase": "steady"
+        },
+        {
+          "duration": "15s",
+          "target": 0,
+          "phase": "ramp-down"
+        }
+      ]
+    },
+    "stress": {
+      "type": "Stress",
+      "gate": "survival",
+      "think": false,
+      "purpose": "Ramp far past expected traffic with no pauses between requests, to find the throughput ceiling and what degrades first.",
+      "stages": [
+        {
+          "duration": "20s",
+          "target": 10,
+          "phase": "10-vus"
+        },
+        {
+          "duration": "20s",
+          "target": 25,
+          "phase": "25-vus"
+        },
+        {
+          "duration": "20s",
+          "target": 50,
+          "phase": "50-vus"
+        },
+        {
+          "duration": "20s",
+          "target": 100,
+          "phase": "100-vus"
+        },
+        {
+          "duration": "20s",
+          "target": 150,
+          "phase": "150-vus"
+        },
+        {
+          "duration": "15s",
+          "target": 0,
+          "phase": "ramp-down"
+        }
+      ]
+    },
+    "spike-flood": {
+      "type": "Spike (flood)",
+      "gate": "survival",
+      "think": false,
+      "purpose": "Closed-model flood: 5 users jump to 100 users, no pauses, then back to 5. Shows whether the service survives a sudden crowd. Limits: the 'normal' 5-user phases already saturate the backend (no pauses) and users ramping down finish their current iteration, so this run cannot say how quickly latency recovers; use 'spike' for that.",
+      "stages": [
+        {
+          "duration": "20s",
+          "target": 5,
+          "phase": "before-spike"
+        },
+        {
+          "duration": "5s",
+          "target": 100,
+          "phase": "spike"
+        },
+        {
+          "duration": "30s",
+          "target": 100,
+          "phase": "spike"
+        },
+        {
+          "duration": "5s",
+          "target": 5,
+          "phase": "recovery"
+        },
+        {
+          "duration": "40s",
+          "target": 5,
+          "phase": "recovery"
+        }
+      ]
+    },
+    "spike": {
+      "type": "Spike",
+      "gate": "survival",
+      "think": false,
+      "executor": "ramping-arrival-rate",
+      "purpose": "Open-model spike: a steady arrival rate of workflow iterations, a sudden surge above what the backend sustained in the stress runs (about 1.1 to 1.6 times, per module), then back to the steady rate. Arrivals continue whether or not the server keeps up, so latency after the surge shows how quickly a backlog drains. Rates per module are in config/modules.json (arrival).",
+      "stages": [
+        {
+          "duration": "20s",
+          "rate": "base",
+          "phase": "before-spike"
+        },
+        {
+          "duration": "5s",
+          "rate": "peak",
+          "phase": "spike"
+        },
+        {
+          "duration": "30s",
+          "rate": "peak",
+          "phase": "spike"
+        },
+        {
+          "duration": "5s",
+          "rate": "base",
+          "phase": "recovery-1"
+        },
+        {
+          "duration": "10s",
+          "rate": "base",
+          "phase": "recovery-1"
+        },
+        {
+          "duration": "15s",
+          "rate": "base",
+          "phase": "recovery-2"
+        },
+        {
+          "duration": "15s",
+          "rate": "base",
+          "phase": "recovery-3"
+        }
+      ]
+    },
+    "soak": {
+      "type": "Endurance / soak",
+      "gate": "strict",
+      "think": true,
+      "purpose": "Sustained moderate-high traffic (proposed: 60 users, 3x load) for 10 minutes in five 2-minute windows, to detect latency drift, errors or memory growth over time.",
+      "stages": [
+        {
+          "duration": "30s",
+          "target": 60,
+          "phase": "ramp-up"
+        },
+        {
+          "duration": "2m",
+          "target": 60,
+          "phase": "w1"
+        },
+        {
+          "duration": "2m",
+          "target": 60,
+          "phase": "w2"
+        },
+        {
+          "duration": "2m",
+          "target": 60,
+          "phase": "w3"
+        },
+        {
+          "duration": "2m",
+          "target": 60,
+          "phase": "w4"
+        },
+        {
+          "duration": "2m",
+          "target": 60,
+          "phase": "w5"
+        },
+        {
+          "duration": "15s",
+          "target": 0,
+          "phase": "ramp-down"
+        }
+      ]
+    }
+  },
+  "campaign": [
+    {
+      "profile": "smoke",
+      "repeat": 1
+    },
+    {
+      "profile": "baseline",
+      "repeat": 1
+    },
+    {
+      "profile": "load",
+      "repeat": 3
+    },
+    {
+      "profile": "stress",
+      "repeat": 1
+    },
+    {
+      "profile": "spike-flood",
+      "repeat": 1
+    },
+    {
+      "profile": "spike",
+      "repeat": 1
+    },
+    {
+      "profile": "soak",
+      "repeat": 1
+    }
+  ],
+  "gates": {
+    "strict": {
+      "failedRate": 0.01,
+      "checksRate": 0.99
+    },
+    "survival": {
+      "failedRate": 0.05,
+      "checksRate": 0.95
+    }
+  }
+}

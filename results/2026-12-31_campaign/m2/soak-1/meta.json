@@ -1,0 +1,9 @@
+{
+    "run":  1,
+    "endedAt":  "2026-12-31T15:34:56.8057086+05:30",
+    "exitCode":  0,
+    "profile":  "soak",
+    "env":  "local",
+    "module":  "m2",
+    "startedAt":  "2026-12-31T15:24:06.1270247+05:30"
+}
